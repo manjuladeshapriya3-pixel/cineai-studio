@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineAI Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090b14;
+  color: white;
+}
+header {
+  padding: 22px 7%;
+  border-bottom: 1px solid #25283a;
+  font-size: 24px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+main {
+  max-width: 850px;
+  margin: 65px auto;
+  padding: 20px;
+}
+h1 { font-size: 42px; text-align: center; }
+.subtitle {
+  color: #a6a8b8;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.panel {
+  background: #151827;
+  border: 1px solid #30344b;
+  border-radius: 18px;
+  padding: 28px;
+}
+label {
+  display: block;
+  margin: 20px 0 9px;
+  font-weight: bold;
+}
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  color: white;
+  background: #0d1020;
+  border: 1px solid #41445d;
+  border-radius: 9px;
+  font-size: 15px;
+}
+textarea { min-height: 130px; resize: vertical; }
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#7c3aed,#2563eb);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { opacity: .88; }
+#message {
+  color: #c4b5fd;
+  margin-top: 20px;
+  text-align: center;
+}
+footer {
+  text-align: center;
+  color: #777b91;
+  padding: 30px;
+}
+</style>
+</head>
+<body>
+<header>🎬 CineAI Studio</header>
+
+<main>
+  <h1>Create Your Own AI Movie</h1>
+  <p class="subtitle">
+    Turn your imagination into cinematic videos.
+  </p>
+
+  <div class="panel">
+    <label for="prompt">Describe your video</label>
+    <textarea id="prompt"
+      placeholder="ඔබට අවශ්‍ය වීඩියෝව විස්තර කරන්න..."></textarea>
+
+    <label for="style">Video Style</label>
+    <select id="style">
+      <option>3D Cartoon</option>
+      <option>Realistic Cinematic</option>
+      <option>Anime</option>
+      <option>Fantasy</option>
+    </select>
+
+    <label for="duration">Video Duration</label>
+    <select id="duration">
+      <option value="5">5 Seconds</option>
+      <option value="10">10 Seconds</option>
+      <option value="30">30 Seconds</option>
+      <option value="60">1 Minute</option>
+    </select>
+
+    <button onclick="generateVideo()">
+      ✨ Generate Video
+    </button>
+
+    <p id="message">
+      Your AI movie studio is ready!
+    </p>
+  </div>
+</main>
+
+<footer>© 2026 CineAI Studio</footer>
+
+<script>
+function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+
+  if (!prompt) {
+    document.getElementById("message").textContent =
+      "Please describe your video first!";
+    return;
+  }
+
+  document.getElementById("message").textContent =
+    "Website interface ready! AI model connection is our next step.";
+}
+</script>
+</body>
+</html>
